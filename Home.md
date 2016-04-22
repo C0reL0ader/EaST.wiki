@@ -98,7 +98,17 @@ Every EaST module must contain:
     ```
 ## 2. Shellcodes
 
-You can generate shellcodes from your module. There is "OSShellcodes" class for generating os shellcodes for Windows and Linux. Common structure is:
+You can generate shellcodes from your module. There is "OSShellcodes" class for generating os shellcodes for Windows and Linux and "CrossOSShellcodes" class for generating php, jsp, jar, aspx, python shellcodes.
+
+
+#### OSShellcodes
+To import OSShellcodes you need to add:
+
+```python
+from shellcodes.Shellcodes import OSShellcodes
+```
+
+Using:
 ```python
 s = OSShellcodes(os_target, os_target_arch, '127.0.0.1', 4000)
 shellcode_type = 'command'
@@ -139,4 +149,40 @@ def create_shellcode(self, _shellcode_type='reverse', command='calc.exe', messag
         :return: (string) Generated shellcode.
         '''
 ```
-So, using class "OSShellcodes" and it's method "create_shellcode" you can create diffrent shellcode types for Linux and Windows, use encoders and create binaries.
+
+#### CrossOSShellcodes
+To import CrossOSShellcodes you need to add:
+
+```python
+from shellcodes.Shellcodes import CrossOSShellcodes
+```
+
+Using:
+
+```python
+type = Constants.ShellcodeType.JSP
+s = CrossOSShellcodes('127.0.0.1', 4000)
+print s.create_shellcode(type, False)
+```
+
+Constructor of CrossOSShellcodes has structure:
+
+```python
+def __init__(self, CONNECTBACK_IP='localhost', CONNECTBACK_PORT=5555):
+"""
+Class for generating shells for jsp, aspx, python, php
+:param CONNECTBACK_IP: (string) Ip address of machine with enabled shell listener
+:param CONNECTBACK_PORT: (int) Port where listener listen to connection.
+"""
+```
+
+And method "create_shellcode" has structure:
+
+```python
+def create_shellcode(self, type, inline=False):
+"""
+Creates shellcode of given type
+:param type: (string) aspx, jar, jsp, python, php
+:param inline: (bool) If True all symbols \r, \n, \t will be removed from shellcode
+:return: (string) Generated shellcode
+```
