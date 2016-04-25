@@ -108,7 +108,7 @@ To import OSShellcodes you need to add:
 from shellcodes.Shellcodes import OSShellcodes
 ```
 
-Using:
+Usage:
 ```python
 s = OSShellcodes(os_target, os_target_arch, '127.0.0.1', 4000)
 shellcode_type = 'command'
@@ -157,7 +157,7 @@ To import CrossOSShellcodes you need to add:
 from shellcodes.Shellcodes import CrossOSShellcodes
 ```
 
-Using:
+Usage:
 
 ```python
 type = Constants.ShellcodeType.JSP
